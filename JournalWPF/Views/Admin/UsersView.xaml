@@ -1,0 +1,144 @@
+﻿<UserControl x:Class="JournalWPF.Views.Admin.UsersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:JournalWPF.Views.Admin"
+             mc:Ignorable="d"
+             d:DesignHeight="720" d:DesignWidth="1280"
+             Background="{StaticResource AppBackgroundBrush}">
+
+    <UserControl.Resources>
+        <Style x:Key="LoginCellStyle" TargetType="DataGridCell">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Foreground" Value="{StaticResource TextMainBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Пользователи" FontSize="28" FontWeight="Black" Foreground="{StaticResource TextMainBrush}"/>
+            <TextBlock Text="Управление учетными записями студентов, преподавателей и администраторов системы" Foreground="{StaticResource TextSecondaryBrush}" FontSize="14"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                <Button Content="+ Добавить пользователя" Style="{StaticResource LightBlueButton}" Command="{Binding AddUserCommand}" Width="200" Height="38"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Категория: " FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <ComboBox SelectedIndex="{Binding SelectedTypeIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="38" Width="200" VerticalContentAlignment="Center">
+                        <ComboBoxItem Content="👨‍🎓 Студенты"/>
+                        <ComboBoxItem Content="💼 Сотрудники"/>
+                    </ComboBox>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="2" Background="{StaticResource CardBackgroundBrush}" CornerRadius="12" BorderBrush="#E2E8F0" BorderThickness="1" Padding="10">
+            <DataGrid x:Name="UsersDataGrid" 
+                      ItemsSource="{Binding DisplayedUsers}"
+                      SelectedItem="{Binding SelectedUser}" 
+                      AutoGenerateColumns="False" 
+                      CanUserAddRows="False" 
+                      IsReadOnly="True" 
+                      GridLinesVisibility="Horizontal" 
+                      HorizontalGridLinesBrush="#F1F5F9"
+                      RowHeight="40"
+                      Background="Transparent"
+                      BorderThickness="0"
+                      SelectionMode="Single">
+
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="SnapsToDevicePixels" Value="true"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{StaticResource AccentOrangeLightBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="{StaticResource SystemSelectedOrangeBrush}"/>
+                                <Setter Property="BorderBrush" Value="{StaticResource SystemSelectedOrangeBorderBrush}"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+
+                    <Style TargetType="DataGridCell">
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Foreground" Value="{StaticResource TextMainBrush}"/>
+                                <Setter Property="BorderBrush" Value="Transparent"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.Resources>
+
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="ФИО Пользователя" Width="*" MinWidth="300">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Margin="10,0">
+                                    <TextBlock Text="{Binding Surname}" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}" FontSize="14"/>
+                                    <TextBlock Text=" " FontSize="14"/>
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}" FontSize="14"/>
+                                    <TextBlock Text=" " FontSize="14"/>
+                                    <TextBlock Text="{Binding Patronymic}" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}" FontSize="14"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn Header="Логин" Binding="{Binding Login}" CellStyle="{StaticResource LoginCellStyle}" Width="180"/>
+
+                    <DataGridTemplateColumn Header="Роль" Width="150">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border x:Name="RoleBadge" Background="#F1F5F9" CornerRadius="6" Padding="10,4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock x:Name="RoleText" Text="{Binding Role}" FontSize="11" FontWeight="Bold" Foreground="#475569" TextAlignment="Center"/>
+                                </Border>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Role}" Value="Admin">
+                                        <Setter TargetName="RoleBadge" Property="Background" Value="#FEE2E2"/>
+                                        <Setter TargetName="RoleText" Property="Foreground" Value="#991B1B"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Role}" Value="Teacher">
+                                        <Setter TargetName="RoleBadge" Property="Background" Value="#DBEAFE"/>
+                                        <Setter TargetName="RoleText" Property="Foreground" Value="#1E40AF"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Role}" Value="Student">
+                                        <Setter TargetName="RoleBadge" Property="Background" Value="#E0F2FE"/>
+                                        <Setter TargetName="RoleText" Property="Foreground" Value="#0369A1"/>
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+
+                <DataGrid.InputBindings>
+                    <MouseBinding MouseAction="LeftDoubleClick" Command="{Binding EditUserCommand}"/>
+                </DataGrid.InputBindings>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

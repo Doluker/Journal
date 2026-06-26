@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="JournalApi/JournalApi.csproj" />
+  <Project Path="JournalDTO/JournalDTO.csproj" />
+  <Project Path="JournalWpf/JournalWPF.csproj" />
+</Solution>

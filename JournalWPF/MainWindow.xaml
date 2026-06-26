@@ -1,0 +1,24 @@
+﻿<Window x:Class="JournalWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:JournalWPF"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="{Binding CurrentWindowHeight, Mode=TwoWay}" Width="{Binding CurrentWindowWidth, Mode=TwoWay}"
+        WindowState="{Binding CurrentWindowState}"
+        Top="{Binding WindowTop, Mode=TwoWay}"
+        Left="{Binding WindowLeft, Mode=TwoWay}"
+        xmlns:vm="clr-namespace:JournalWPF.ViewModels"
+        Background="#F1F5F9"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+    <Grid>
+        <DockPanel>
+            <ContentControl DockPanel.Dock="Top" Content="{Binding HeaderVM}" Visibility="{Binding IsAuthPage, Converter={StaticResource BoolToVis}}"/>
+            <ContentControl DockPanel.Dock="{Binding SidebarPosition}" Content="{Binding SidebarVM}" Visibility="{Binding IsJournalPage, Converter={StaticResource BoolToVis}}"/>
+            <ContentControl Content="{Binding CurrentViewModel}"/>
+        </DockPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Assets\Jsons\**" />
+    <EmbeddedResource Remove="Assets\Jsons\**" />
+    <None Remove="Assets\Jsons\**" />
+    <Page Remove="Assets\Jsons\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\logoblue.png" />
+    <None Remove="Assets\logowhite.png" />
+    <None Remove="Assets\Sidebars\LeftSidebar.png" />
+    <None Remove="Assets\Sidebars\RightSidebar.png" />
+    <None Remove="Assets\Sidebars\Topbar.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Logos\logoblue.png" />
+    <Resource Include="Assets\Logos\logowhite.png" />
+    <Resource Include="Assets\Sidebars\LeftSidebar.png" />
+    <Resource Include="Assets\Sidebars\RightSidebar.png" />
+    <Resource Include="Assets\Sidebars\Topbar.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="5.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.1" />
+    <PackageReference Include="Notifications.Wpf" Version="0.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\JournalDTO\JournalDTO.csproj" />
+  </ItemGroup>
+
+</Project>

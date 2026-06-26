@@ -1,0 +1,111 @@
+﻿<UserControl x:Class="JournalWPF.Views.Teacher.JournalView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:JournalWPF.Views.Teacher"
+             xmlns:helpers="clr-namespace:JournalWPF.Helpers"
+             xmlns:view.component="clr-namespace:JournalWPF.Views.Components"
+             mc:Ignorable="d"
+             d:DesignHeight="720" d:DesignWidth="1280"
+             Background="{StaticResource AppBackgroundBrush}">
+    <Grid>
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="10,0,10,25">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding CurrentSubject}" FontSize="32" FontWeight="Black" Foreground="{StaticResource TextMainBrush}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <TextBlock Text="{Binding GroupCode}" FontSize="13" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text=" • Учёт успеваемости за текущий месяц" Foreground="{StaticResource TextSecondaryBrush}" FontSize="13" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Width="300" VerticalAlignment="Center">
+                    <TextBlock Text="ВЫБОР УЧЕБНОЙ ДИСЦИПЛИНЫ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                    <ComboBox ItemsSource="{Binding TeacherSubjects}" 
+                              SelectedItem="{Binding SelectedSubject, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                              DisplayMemberPath="Value" 
+                              Height="40" 
+                              VerticalContentAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="1" Background="{StaticResource CardBackgroundBrush}" CornerRadius="16" BorderBrush="#E2E8F0" BorderThickness="1" ClipToBounds="True">
+                <Grid>
+                    <DataGrid x:Name="MainDataGrid" 
+                              ItemsSource="{Binding StudentGrades}" 
+                              Style="{StaticResource ModernJournalGrid}"
+                              helpers:DataGridHelper.DynamicColumns="{Binding LessonDates}"
+                              HorizontalScrollBarVisibility="Auto"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              GridLinesVisibility="All"
+                              HorizontalGridLinesBrush="#F1F5F9"
+                              VerticalGridLinesBrush="#F1F5F9"
+                              RowHeight="50"
+                              FrozenColumnCount="1">
+
+                        <DataGrid.Resources>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="SnapsToDevicePixels" Value="True"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource AccentOrangeLightBrush}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource SystemSelectedOrangeBrush}"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+
+                            <Style TargetType="DataGridCell">
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Foreground" Value="{StaticResource TextMainBrush}"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.Resources>
+
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="СТУДЕНТ" MinWidth="220" Width="220" IsReadOnly="True">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel VerticalAlignment="Center" Margin="15,0">
+                                            <TextBlock Text="{Binding StudentSurname}" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}" FontSize="16"/>
+                                            <TextBlock Text="{Binding StudentName}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="СРЕДНИЙ" MinWidth="100" Width="100" IsReadOnly="True">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{StaticResource AppBackgroundBrush}" BorderBrush="#94A3B8" BorderThickness="1" CornerRadius="8" Width="32" Height="32" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Grade}" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

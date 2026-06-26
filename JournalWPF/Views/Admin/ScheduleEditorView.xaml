@@ -1,0 +1,99 @@
+﻿<UserControl x:Class="JournalWPF.Views.Admin.ScheduleEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d"
+             d:DesignHeight="650" d:DesignWidth="600"
+             Background="{StaticResource AppBackgroundBrush}">
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,25">
+            <TextBlock Text="{Binding PageTitle}" FontSize="24" FontWeight="Black" Foreground="{StaticResource TextMainBrush}"/>
+            <TextBlock Text="Конструктор параметров занятия учебного расписания" Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Top">
+
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="ДАТА ПРОВЕДЕНИЯ *" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                <DatePicker SelectedDate="{Binding LessonDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                            Height="40" VerticalContentAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="НОМЕР ПАРЫ (ВРЕМЯ) *" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                <ComboBox ItemsSource="{Binding PairNumbers}" 
+                          SelectedItem="{Binding SelectedPairNumber, Mode=TwoWay}" 
+                          Height="40" VerticalContentAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="АКАДЕМИЧЕСКАЯ ГРУППА *" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                <ComboBox ItemsSource="{Binding Groups}" 
+                          SelectedValue="{Binding SelectedGroupId, Mode=TwoWay}" 
+                          SelectedValuePath="Id" DisplayMemberPath="Code" 
+                          Height="40" VerticalContentAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="УЧЕБНАЯ ДИСЦИПЛИНА *" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                <ComboBox ItemsSource="{Binding Subjects}" 
+                          SelectedValue="{Binding SelectedSubjectId, Mode=TwoWay}" 
+                          SelectedValuePath="Id" DisplayMemberPath="Value" 
+                          Height="40" VerticalContentAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="ПРЕПОДАВАТЕЛЬ *" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                <ComboBox ItemsSource="{Binding Teachers}" 
+                          SelectedValue="{Binding SelectedTeacherId, Mode=TwoWay}" 
+                          SelectedValuePath="Id" DisplayMemberPath="FullName" 
+                          Height="40" VerticalContentAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="ТИП ЗАНЯТИЯ *" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                <ComboBox ItemsSource="{Binding LessonTypes}" 
+                          SelectedItem="{Binding SelectedLessonType, Mode=TwoWay}" 
+                          Height="40" VerticalContentAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="ТЕМА ЗАНЯТИЯ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                <TextBox Text="{Binding Topic, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                         Height="40" VerticalContentAlignment="Center" FontSize="14" Padding="5,0"/>
+            </StackPanel>
+
+        </StackPanel>
+
+        <Grid Grid.Row="2" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Content="{Binding SaveButtonText}" 
+                    Command="{Binding SaveLessonCommand}" 
+                    Style="{StaticResource LightBlueButton}" 
+                    Height="45" Margin="0,0,5,0" FontWeight="SemiBold"/>
+
+            <Button Grid.Column="1" Content="Удалить" 
+                    Command="{Binding DeleteCommand}" 
+                    Visibility="{Binding DeleteButtonVisibility}"
+                    Style="{StaticResource LightBlueButton}" 
+                    Height="45" Margin="5,0,5,0" FontWeight="SemiBold"/>
+
+            <Button Grid.Column="2" Content="Отмена" 
+                    Command="{Binding CancelCommand}" 
+                    Style="{StaticResource LightBlueButton}" 
+                    Height="45" Margin="5,0,0,0" FontWeight="SemiBold" Opacity="0.7"/>
+        </Grid>
+    </Grid>
+</UserControl>

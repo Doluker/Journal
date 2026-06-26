@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: journal_db
+    restart: always
+    environment:
+      - POSTGRES_USER=admin69
+      - POSTGRES_PASSWORD=admin69
+      - POSTGRES_DB=journal_db
+    ports:
+      - "5433:5432"

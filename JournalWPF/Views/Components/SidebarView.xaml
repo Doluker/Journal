@@ -1,0 +1,118 @@
+﻿<UserControl x:Class="JournalWPF.Views.Components.SidebarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:JournalWPF.Views.Components"
+             
+             Background="#2C3E50">
+    <UserControl.Template>
+        <ControlTemplate TargetType="UserControl">
+            <Border Background="{TemplateBinding Background}">
+                <DockPanel x:Name="RootDock">
+
+                    <Border x:Name="ProfileBorder" DockPanel.Dock="Bottom" Background="#1A252F" Padding="15">
+                        <Grid>
+                            <ToggleButton x:Name="ProfileToggle" Cursor="Hand" HorizontalAlignment="Left">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="MainBorder" Background="Transparent" CornerRadius="8" Padding="8,5">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Width="36" Height="36" CornerRadius="18" Background="#6366F1">
+                                                    <TextBlock Text="{Binding SurnameInitial}" Foreground="White" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                                </Border>
+                                                <StackPanel x:Name="NameStack" VerticalAlignment="Center" Margin="12,0">
+                                                    <TextBlock Text="{Binding UserName}" FontSize="14" FontWeight="SemiBold" Foreground="White"/>
+                                                    <TextBlock Text="{Binding Role}" FontSize="11" Foreground="#64748B"/>
+                                                </StackPanel>
+                                                <TextBlock x:Name="Arrow" Text="⌵" FontSize="14" Foreground="#94A3B8" VerticalAlignment="Center" Margin="5,0,0,5" RenderTransformOrigin="0.5,0.5">
+                                                    <TextBlock.RenderTransform>
+                                                        <RotateTransform Angle="0"/>
+                                                    </TextBlock.RenderTransform>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Arrow" Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <RotateTransform Angle="180"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <Popup x:Name="ProfilePopup" IsOpen="{Binding IsChecked, ElementName=ProfileToggle}" 
+                                   PlacementTarget="{Binding ElementName=ProfileToggle}" 
+                                   Placement="Top" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" VerticalOffset="-5">
+                                <Border Background="White" CornerRadius="12" BorderBrush="Gray" BorderThickness="1" Width="180">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="15" ShadowDepth="2" Opacity="0.1"/>
+                                    </Border.Effect>
+                                    <StackPanel Margin="6">
+                                        <Button Content="👤 Мой профиль" Style="{StaticResource MenuButtonStyle}" Command="{Binding ProfileCommand}" Click="MenuItem_Click"/>
+                                        <Button Content="⚙ Настройки" Style="{StaticResource MenuButtonStyle}" Command="{Binding SettingsCommand}" Click="MenuItem_Click"/>
+                                        <Separator Background="Gray" Margin="4,6"/>
+                                        <Button Content="🚪 Выход" Foreground="#EF4444" Style="{StaticResource MenuButtonStyle}" Command="{Binding LogoutCommand}" Click="MenuItem_Click"/>
+                                    </StackPanel>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </Border>
+
+                    <ScrollViewer x:Name="NavScrollViewer" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="NavButtons" Orientation="Vertical" Margin="0,20,0,0">
+
+                            <StackPanel x:Name="TeacherPanel" Orientation="Vertical" Visibility="{Binding IsTeacher, Converter={StaticResource BoolToVis}}">
+                                <Button Content="🎓 Журнал" Style="{StaticResource SidebarButtonStyle}" Command="{Binding GroupCommand}"/>
+                                <Button Content="📅 Мое расписание" Style="{StaticResource SidebarButtonStyle}" Command="{Binding TeacherScheduleCommand}"/>
+                                <Button Content="🏠 Мои группы" Visibility="{Binding IsCurator, Converter={StaticResource BoolToVis}}" Style="{StaticResource SidebarButtonStyle}" Command="{Binding MyGroupCommand}"/>
+                            </StackPanel>
+
+                            <StackPanel x:Name="AdminPanel" Orientation="Vertical" Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}">
+                                <Button Content="👥 Пользователи" Style="{StaticResource SidebarButtonStyle}" Command="{Binding UsersCommand}"/>
+                                <Button Content="🏛️ Справочник групп" Style="{StaticResource SidebarButtonStyle}" Command="{Binding GroupDirectoryCommand}"/>
+                                <Button Content="🎓 Справочник специальностей" Style="{StaticResource SidebarButtonStyle}" Command="{Binding SpecialityDirectoryCommand}"/>
+                                <Button Content="📚 Справочник дисциплин" Style="{StaticResource SidebarButtonStyle}" Command="{Binding SubjectDirectoryCommand}"/>
+                                <Button Content="🔗 Назначение дисциплин" Style="{StaticResource SidebarButtonStyle}" Command="{Binding TeacherSubjectsCommand}"/>
+                                <Button Content="📅 Редактор расписания" Style="{StaticResource SidebarButtonStyle}" Command="{Binding ScheduleManagementCommand}"/>
+                                <Button Content="📋 Логи" Style="{StaticResource SidebarButtonStyle}" Command="{Binding SystemLogsCommand}"/>
+                            </StackPanel>
+
+                            <StackPanel x:Name="StudentPanel" Orientation="Vertical" Visibility="{Binding IsStudent, Converter={StaticResource BoolToVis}}">
+                                <Button Content="📊 Моя успеваемость" Style="{StaticResource SidebarButtonStyle}" Command="{Binding MyAcademicPerfomanceCommand}"/>
+                                <Button Content="📅 Мое расписание" Style="{StaticResource SidebarButtonStyle}" Command="{Binding StudentScheduleCommand}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <ControlTemplate.Triggers>
+                <DataTrigger Binding="{Binding DataContext.SidebarPosition, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" Value="Top">
+                    <Setter TargetName="NavScrollViewer" Property="HorizontalScrollBarVisibility" Value="Auto"/>
+                    <Setter TargetName="NavButtons" Property="Orientation" Value="Horizontal"/>
+                    <Setter TargetName="NavButtons" Property="Margin" Value="0"/>
+                    <Setter TargetName="NavButtons" Property="VerticalAlignment" Value="Center"/>
+                    
+
+                    <Setter TargetName="TeacherPanel" Property="Orientation" Value="Horizontal"/>
+                    <Setter TargetName="AdminPanel" Property="Orientation" Value="Horizontal"/>
+                    <Setter TargetName="StudentPanel" Property="Orientation" Value="Horizontal"/>
+
+                    <Setter TargetName="ProfileBorder" Property="DockPanel.Dock" Value="Right"/>
+                    <Setter TargetName="ProfilePopup" Property="Placement" Value="Bottom"/>
+                    <Setter TargetName="ProfileBorder" Property="VerticalAlignment" Value="Stretch"/>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding DataContext.SidebarPosition, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" Value="Right">
+                    <Setter TargetName="ProfileBorder" Property="DockPanel.Dock" Value="Bottom"/>
+                    <Setter TargetName="ProfilePopup" Property="Placement" Value="Top"/>
+                </DataTrigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+    </UserControl.Template>
+</UserControl>

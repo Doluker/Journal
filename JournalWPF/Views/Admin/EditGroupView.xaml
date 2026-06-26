@@ -1,0 +1,103 @@
+﻿<UserControl x:Class="JournalWPF.Views.Admin.EditGroupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:JournalWPF.Views.Admin"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="600"
+             Background="{StaticResource AppBackgroundBrush}">
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,25">
+            <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="Black" Foreground="{StaticResource TextMainBrush}"/>
+            <TextBlock Text="Заполните обязательные поля карточки академической группы" Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Top">
+
+            <StackPanel Margin="0,0,0,20">
+                <TextBlock Text="КОД ГРУППЫ *" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                <TextBox Text="{Binding Group.Code, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                         Style="{StaticResource InputFieldStyle}"
+                         Height="40" 
+                         VerticalContentAlignment="Center" 
+                         Padding="12,0" 
+                         FontSize="14"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,20">
+                <TextBlock Text="КУРС ОБУЧЕНИЯ *" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Height="40" Width="150" HorizontalAlignment="Left">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="40"/>
+                        </Grid.ColumnDefinitions>
+
+                        <RepeatButton Grid.Column="0" Content="−" FontSize="20" Foreground="{StaticResource BrandBlueBrush}" Background="Transparent" BorderThickness="0,0,1,0" BorderBrush="#E2E8F0" Focusable="False"
+                                      Command="{Binding DecreaseCourseCommand}"/>
+
+                        <TextBlock Grid.Column="1" Text="{Binding Group.Course, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="16" Foreground="{StaticResource TextMainBrush}" FontWeight="Medium"/>
+
+                        <RepeatButton Grid.Column="2" Content="+" FontSize="20" Foreground="{StaticResource BrandBlueBrush}" Background="Transparent" BorderThickness="1,0,0,0" BorderBrush="#E2E8F0" Focusable="False"
+                                      Command="{Binding IncreaseCourseCommand}"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,20">
+                <TextBlock Text="СПЕЦИАЛЬНОСТЬ *" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                <ComboBox ItemsSource="{Binding Specialities}" 
+                          DisplayMemberPath="Description" 
+                          SelectedValuePath="Id" 
+                          SelectedValue="{Binding Group.SpecialityId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                          Height="40" 
+                          VerticalContentAlignment="Center"
+                          FontSize="14"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,20">
+                <TextBlock Text="КУРАТОР ГРУППЫ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                <ComboBox ItemsSource="{Binding Teachers}" 
+                          DisplayMemberPath="FullName" 
+                          SelectedItem="{Binding SelectedTeacher, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                          Height="40" 
+                          VerticalContentAlignment="Center"
+                          FontSize="14"/>
+            </StackPanel>
+
+        </StackPanel>
+
+        <Grid Grid.Row="2" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Content="Сохранить" 
+                    Command="{Binding SaveCommand}" 
+                    Style="{StaticResource LightBlueButton}" 
+                    Height="45" Margin="0,0,10,0" FontWeight="SemiBold"/>
+
+            <Button Grid.Column="1" Content="Удалить" 
+                    Command="{Binding DeleteCommand}" 
+                    Visibility="{Binding DeleteButtonVisibility}"
+                    Style="{StaticResource LightBlueButton}" 
+                    Height="45" Margin="10,0,10,0" FontWeight="SemiBold"/>
+
+            <Button Grid.Column="2" Content="Отмена" 
+                    Command="{Binding CancelCommand}" 
+                    Style="{StaticResource LightBlueButton}" 
+                    Height="45" Margin="10,0,0,0" FontWeight="SemiBold" Opacity="0.7"/>
+        </Grid>
+    </Grid>
+</UserControl>
